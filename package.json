@@ -1,0 +1,24 @@
+{
+  "name": "job-radar-public",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "npm run build && node scripts/server.js",
+    "preview": "node scripts/server.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "browser": "npm run build && node test/browser.js",
+    "radar": "node scripts/cli.js",
+    "refresh": "node scripts/cli.js refresh",
+    "mcp": "node scripts/mcp.js"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12",
+    "playwright": "1.62.1"
+  }
+}
