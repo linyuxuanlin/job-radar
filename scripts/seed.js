@@ -10,7 +10,7 @@ const boards=sources.map(([name,host,company])=>{
   const path=join(process.argv[2],name),stat=statSync(path)
   if(!stat.isFile()||stat.size>12582912)throw Error('Invalid input')
   const raw=JSON.parse(readFileSync(path,'utf8'))
-  const b=normalize({url:'https://'+host,company},raw,stat.mtime.toISOString())
+  const b=normalize({url:'https://'+host,company},raw,raw.fetchedAt??raw.fetched_at??raw.meta?.fetchedAt??raw.meta?.fetched_at??stat.mtime.toISOString())
   console.log(b.company,b.jobs.length,b.checked)
   return b
 })

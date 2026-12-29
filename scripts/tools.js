@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync,renameSync} from 'node:fs'
-import {flatten,search,brief,preset,places,evidence} from '../src/core.js'
+import {flatten,search,brief,preset,places,evidence,aged} from '../src/core.js'
 import {refreshMany,detail,reason} from '../src/sources.js'
 const file=new URL('../data/boards.json',import.meta.url)
 let boards=JSON.parse(readFileSync(file))
@@ -22,7 +22,7 @@ export function validate(name,args){
   }
 }
 function summary({company,slug,provider,jobs,checked,error,attempted,changes}){
-  return {company,slug,provider,count:jobs.length,checked,error,attempted,stale:!!error,changes:changes&&Object.fromEntries(Object.entries(changes).map(([k,a])=>[k,a.length]))}
+  return {company,slug,provider,count:jobs.length,checked,error,attempted,stale:!!error||aged(checked),changes:changes&&Object.fromEntries(Object.entries(changes).map(([k,a])=>[k,a.length]))}
 }
 export async function run(name,args={},write=false){
   validate(name,args)

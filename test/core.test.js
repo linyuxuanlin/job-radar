@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import boards from '../data/boards.json' with {type:'json'}
-import {search,flatten,reconcile,transition,manual,evidence,brief,plain,inPlace} from '../src/core.js'
+import {search,flatten,reconcile,transition,manual,evidence,brief,plain,inPlace,latestBoards,observe,unavailable,aged} from '../src/core.js'
 import {endpoint,boardURL,manualURL,normalize,diff,refreshMany,refresh,detail} from '../src/sources.js'
 import {run} from '../scripts/tools.js'
 const board={url:'https://job-boards.greenhouse.io/example'}
@@ -90,13 +90,13 @@ test('fingerprints ignore timestamps; absent only after successful response; man
   assert.equal(reconcile(state,[])[job.url].job.status,'unknown')
 })
 test('manual import discards description, exports observable fields only',()=>{
-  const body='&lt;script&gt;bad()&lt;/script&gt;\n&lt;img src="https://example.org/b"&gt;Python\nVisa sponsorship may be possible.\nContact a@example.org\nUSD 100 per hour'
+  const body='&lt;script&gt;bad()&lt;/script&gt;\n&lt;img src="https://example.org/b"&gt;Python\nVisa sponsorship may be possible.\nContact a@example.org\nHourly wage: USD 100 per hour'
   const j=manual({title:'Example',company:'Example',url:'https://example.org/jobs/1?utm_source=demo',location:'Shanghai',body})
   assert.doesNotMatch(plain(body),/<script|bad\(|<img/)
   assert.equal(j.url,'https://example.org/jobs/1')
   assert.equal(j.evidence.sponsorship,null)
   assert.deepEqual(j.evidence.skills,['Python'])
-  assert.equal(j.evidence.salary,'USD 100 per hour')
+  assert.equal(j.evidence.salary,'Hourly wage: USD 100 per hour')
   assert.match(j.evidence.visaExcerpt,/may be/)
   assert.doesNotMatch(JSON.stringify(brief(j)),/bad\(|a@|utm_|description/)
   assert.throws(()=>manual({...j,body:'a'.repeat(40001)}))
@@ -150,4 +150,115 @@ test('CLI and local MCP stdio agree, reject arbitrary network and file arguments
   const replies=m.stdout.trim().split('\n').map(x=>JSON.parse(x).result)
   assert.equal(replies[1].tools.length,4)
   assert.deepEqual(JSON.parse(cli.stdout),JSON.parse(replies[2].content[0].text))
+})
+
+test('salary requires an explicit, unambiguous monetary pay statement',()=>{
+  const salary=text=>evidence(job,text).salary
+  const actual='Annual base salary is USD 110,000.'
+  for(const other of [
+    'Annual learning allowance of $2,000.', '$100 per month wellness stipend.',
+    'Benefits worth USD 20,000 annually.', 'Sign-on bonus: $25,000.',
+    'Monthly expenses reimbursed up to $340.', 'Annual compensation allowance: $200.',
+    'You pay $30 per month.', 'Price: $300 per year.', 'Salary review. Equipment budget: $250.',
+    'Travel reimbursement pay: $2,000 annually.', '每月补贴人民币 500。'
+  ]){
+    assert.equal(salary(other),null,other)
+    assert.equal(salary(other+' '+actual),actual,other)
+    assert.equal(salary(actual+' '+other),actual,other)
+  }
+  for(const text of [
+    'This internship is unpaid. Compensation: $500 per month. This is a housing stipend only.',
+    'Meal compensation: $15 per day.', 'Interview compensation: $150.',
+    'Compensation is SGD 6,500 per month', 'Compensation: $90,000.', 'Pay: $500.',
+    'Unpaid internship. Salary: $500 per month.', 'Salary: $500. There is no salary.',
+    'Salary: $500 per month. This is a housing stipend only.',
+    'Benefits and allowances:<p>Base pay: $500.</p>', 'Salary: $500. This amount covers benefits.',
+    'Salary: $500 per month. Housing allowance for 3 months.',
+    'Base salary: $500. Housing allowance: $500.', 'Meal allowance. Hourly wage: $15.',
+    'USD 100 per hour', 'Annual salary: 100,000', 'Base pay: $0', 'Base pay: USD -90,000',
+    'Salary: USD 80,000 to EUR 85,000', 'Salary: $90,000 to $80,000', 'Salary: $12,34',
+    'Salary $90,000 or $140,000', 'Compensation: $90k including bonus',
+    'Salary: $75,000. Base salary: $55,000.', 'We pay $50 per hour for parking.'
+  ])assert.equal(salary(text),null,text)
+  for(const text of ['Hourly wage: $28.50/hour','Annual pay range: $88,000 to $99,000','Base salary is SGD 6,500 per month','年薪为人民币 50万。'])
+    assert.equal(salary(text),text)
+  assert.equal(evidence({...job,salary:'Allowance $70'},actual).salary,actual)
+  const legacy=transition(null,{...job,evidence:{...evidence(job),salary:'Annual allowance of $2,000.'}},'reviewed',['role','pay'])
+  const cleaned=reconcile({[job.url]:legacy},[old])[job.url]
+  assert.equal(brief(cleaned.job).evidence.salary,null)
+  assert.deepEqual(cleaned.checks,['role'])
+})
+test('structured pay is validated and preferred, authorization remains source wording only',()=>{
+  const b=boards.find(b=>b.provider==='Lever'), {id,url}=b.jobs[0]
+  const range={min:90000,max:120000,interval:'per-year',currency:'USD'}
+  const normalized=overrides=>normalize(b,[{id,text:'Engineer',hostedUrl:url,salaryRange:{...range,...overrides}}]).jobs[0]
+  assert.equal(evidence(normalized({}),'Annual salary: $100,000.').salary,'USD 90000 to 120000 / per-year')
+  assert.equal(evidence(normalized({}),'This internship is unpaid.').salary,null)
+  for(const invalid of [{min:0},{max:1},{currency:'XYZ'},{interval:'award'},{max:Infinity}])assert.equal(normalized(invalid).salary,null)
+  for(const text of ['Based in Singapore, remote in China.', 'We sponsor a conference.', 'Visa sponsorship available. No visa sponsorship.', 'Visa card benefits.']){
+    const ev=evidence(job,text)
+    assert.equal(ev.visaExcerpt,null)
+    assert.equal(ev.sponsorship,null)
+  }
+  for(const text of ['Visa sponsorship is not available.', 'We may sponsor work visas.', '必须已有工作许可。']){
+    const ev=evidence(job,text)
+    assert.equal(ev.visaExcerpt,text)
+    assert.equal(ev.sponsorship,null)
+  }
+})
+test('newer detail, board, missing and failed observations keep distinct original dates',()=>{
+  const at=n=>new Date(Date.now()-60000+n*1000).toISOString()
+  const times=Array.from({length:10},(_,i)=>at(i))
+  const boardAt=n=>({...old,checked:times[n]})
+  const all=['role','pay','visa','skills']
+  const detailAt=(n,text)=>({...job,checked:times[n],status:'verified',evidence:evidence(job,text)})
+  const original=detailAt(2,'Salary: $80,000. No visa sponsorship. Python.')
+  const item={...transition(null,original,'interview',all),notes:'Fixture only'}
+  const update=(item,...boards)=>reconcile({[job.url]:item},boards)[job.url]
+  const failed={...boardAt(0),attempted:times[1],error:'offline'}
+  assert.deepEqual(update(item,failed),item)
+  assert.deepEqual(update(item,boardAt(2)),item)
+  assert.deepEqual(observe(item,job),item)
+  assert.deepEqual(transition(item,job,'interview',all),item)
+  assert.deepEqual(observe(item,detailAt(3,'Salary: $90,000. No visa sponsorship. Python.')).checks,['role','visa','skills'])
+  assert.deepEqual(observe(item,detailAt(3,'Salary: $80,000. Visa sponsorship available. Python.')).checks,['role','pay','skills'])
+  const newer={...boardAt(4),jobs:[{...old.jobs[0],location:'New City'}]}
+  const advanced=update(item,newer,boardAt(1))
+  assert.equal(advanced.job.location,'New City')
+  assert.deepEqual(advanced.checks,[])
+  assert.equal(advanced.notes,item.notes)
+  assert.deepEqual(advanced.history,item.history)
+  assert.equal(advanced.state,'interview')
+  assert.equal(brief(advanced.job).evidence.salary,null)
+  assert.deepEqual(brief(advanced.job).previous,{checked:times[2],evidence:original.evidence})
+  const offline={...failed,attempted:times[5]}
+  assert.equal(latestBoards([newer,offline])[0].checked,times[4])
+  const stale=update(item,offline,newer)
+  assert.equal(stale.job.status,'stale')
+  assert.equal(stale.job.checked,times[4])
+  assert.equal(stale.job.failedAt,times[5])
+  assert.equal(stale.job.previous.checked,times[2])
+  const absent=update(item,{...boardAt(6),jobs:[]})
+  assert.equal(absent.job.status,'missing')
+  assert.deepEqual(absent.checks,[])
+  assert.equal(absent.job.absentAt,times[6])
+  assert.deepEqual(update(absent,newer),absent)
+  const error=unavailable(absent,times[7])
+  assert.equal(error.job.checked,times[2])
+  assert.equal(error.job.failedAt,times[7])
+  assert.equal(update(error,boardAt(8)).job.status,'snapshot')
+  assert.equal(aged(new Date(Date.now()-7*86400000).toISOString()),true)
+  assert.equal(aged(times[0]),false)
+})
+
+test('board refresh cannot resurrect structured salary rejected by verified detail',()=>{
+  const b=boards.find(b=>b.provider==='Lever'),raw=b.jobs[0];const times=[0,1,2,3].map(i=>new Date(Date.now()-60000+i*1000).toISOString());
+  const withPay={...raw,salary:'USD 500 to 500 / per-month'};const at=i=>({...b,checked:times[i],jobs:[withPay]});
+  const snapshot=flatten([at(0)])[0];assert.equal(evidence(snapshot).salary,null);
+  const checked={...snapshot,status:'verified',checked:times[1],evidence:evidence(snapshot,'This internship is unpaid. Compensation: $500 per month. This is a housing stipend only.')};
+  assert.equal(checked.evidence.salary,null);let item=transition(null,checked,'saved',['role']);
+  item=reconcile({[snapshot.url]:item},[at(2)])[snapshot.url];assert.equal(item.job.salary,withPay.salary);assert.equal(brief(item.job).evidence.salary,null);
+  item=reconcile(JSON.parse(JSON.stringify({[snapshot.url]:item})),[at(3)])[snapshot.url];assert.equal(brief(item.job).evidence.salary,null);
+  assert.equal(evidence(snapshot,'Monthly base salary: USD 500.').salary,withPay.salary);
+  const legacy={...snapshot,evidence:{...evidence(snapshot),salary:withPay.salary}};assert.equal(brief(reconcile({[snapshot.url]:transition(null,legacy,'saved',['role','pay'])},[at(0)])[snapshot.url].job).evidence.salary,null);
 })

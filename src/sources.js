@@ -51,11 +51,28 @@ function date(value) {
   requireValid(typeof value==='string' && /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value)))
   return new Date(value).toISOString()
 }
+const currencies=new Set(Intl.supportedValuesOf('currency'))
+const amount=String.raw`(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?([kK万]?)`
+const currency=String.raw`([A-Z]{3}|US\$|CA\$|AU\$|S\$|[$£€¥]|人民币)`
+const interval=String.raw`(?:per[ -]?(?:year|month|week|day|hour)|/(?:\s*(?:per-)?(?:year|month|week|day|hour|yr|hr|年|月|小时))|annually|yearly|monthly|hourly|a year)`
+const money=new RegExp('^'+currency+'\\s*'+amount+'(?:\\s*(?:-|–|to|and|至)\\s*'+currency+'?\\s*'+amount+')?\\s*(?:'+interval+')?[.。]?$', 'i')
+const positive=n=>Number.isFinite(n)&&n>0
+export function validSalary(value){
+  if(typeof value!=='string'||value.length>240)return false
+  const match=money.exec(value.trim())
+  if(!match)return false
+  const [,code,low,cents,unit,other,high,fraction,scale]=match
+  if(/^[a-z]{3}$/i.test(code)&&!currencies.has(code.toUpperCase()))return false
+  const number=(n,d,u)=>Number(n.replaceAll(',','')+'.'+(d||'0'))*(u==='万'?10000:u?1000:1)
+  const min=number(low,cents,unit),max=high?number(high,fraction,scale):min
+  return positive(min)&&positive(max)&&max>=min&&(!high||unit===scale)&&(!other||other===code)
+}
 function pay(range) {
   if(!range)return null
   const {min,max,currency,interval}=range
-  if(![min,max].every(n=>Number.isFinite(n)&&n>=0) || max<min || !/^[A-Z]{3}$/.test(currency) || !/^(hour|year|month|week|day|per-year|per-hour|per-month)$/i.test(interval))return null
-  return currency+' '+min+' to '+max+' / '+interval
+  if(![min,max].every(positive)||max<min||!currencies.has(currency)||!/^(hour|year|month|week|day|per-year|per-hour|per-month)$/i.test(interval))return null
+  const text=currency+' '+min+' to '+max+' / '+interval
+  return validSalary(text)?text:null
 }
 export function normalize(board,raw,checked=now()) {
   const b=boardURL(board.url), gh=b.provider==='Greenhouse', lever=b.provider.startsWith('Lever')
@@ -77,7 +94,8 @@ export function normalize(board,raw,checked=now()) {
     const locations=gh?[r.location?.name]:lever?[r.categories?.location,...(r.categories?.allLocations||[])]:[r.location,...(r.secondaryLocations||[]).map(x=>x.location)]
     const location=[...new Set(locations.filter(Boolean).map(s=>clean(s,1000)))].join('; ')
     const company=clean(gh?r.company_name||board.company||b.slug:board.company||b.slug,100)
-    const job={id,title,company,location,url,published:date(gh?r.first_published:lever?null:r.publishedAt),updated:date(gh?r.updated_at:null),salary:lever?pay(r.salaryRange):null}
+    const summary=b.provider==='Ashby'&&r.shouldDisplayCompensationOnJobPostings!==false?r.compensation?.scrapeableCompensationSalarySummary:null
+    const job={id,title,company,location,url,published:date(gh?r.first_published:lever?null:r.publishedAt),updated:date(gh?r.updated_at:null),salary:lever?pay(r.salaryRange):validSalary(summary)?summary.trim():null}
     if(jobs.has(id))requireValid(JSON.stringify(jobs.get(id))===JSON.stringify(job),'incomplete')
     jobs.set(id,job)
   }
