@@ -4,7 +4,7 @@
     "slug": "asteralabs",
     "url": "https://job-boards.greenhouse.io/asteralabs",
     "company": "Astera Labs",
-    "checked": "2026-12-29T14:21:35.921Z",
+    "checked": "2026-12-30T00:53:27.306Z",
     "jobs": [
       {
         "id": "4743499005",
@@ -27,13 +27,13 @@
         "salary": null
       },
       {
-        "id": "4728001005",
-        "title": "Applied AI for Custom Silicon (Analog & Photonics)",
+        "id": "4764694005",
+        "title": "ASIC Design Chip Lead",
         "company": "Astera Labs",
-        "location": "San Jose, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4728001005",
-        "published": "2026-08-31T21:19:09.000Z",
-        "updated": "2026-12-21T22:43:25.000Z",
+        "location": "Haifa District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4764694005",
+        "published": "2026-12-15T10:36:34.000Z",
+        "updated": "2026-12-15T10:38:49.000Z",
         "salary": null
       },
       {
@@ -47,16 +47,6 @@
         "salary": null
       },
       {
-        "id": "4764694005",
-        "title": "ASIC Design Chip Lead",
-        "company": "Astera Labs",
-        "location": "Haifa District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4764694005",
-        "published": "2026-12-15T10:36:34.000Z",
-        "updated": "2026-12-15T10:38:49.000Z",
-        "salary": null
-      },
-      {
         "id": "4762028005",
         "title": "Benefits Program Manager",
         "company": "Astera Labs",
@@ -67,22 +57,22 @@
         "salary": null
       },
       {
-        "id": "4749766005",
-        "title": "DFT Engineer",
-        "company": "Astera Labs",
-        "location": "Haifa District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749766005",
-        "published": "2026-11-01T10:48:02.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
-        "salary": null
-      },
-      {
         "id": "4649842005",
         "title": "DFT Engineer",
         "company": "Astera Labs",
         "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4649842005",
         "published": "2026-01-15T23:57:49.000Z",
+        "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4749766005",
+        "title": "DFT Engineer",
+        "company": "Astera Labs",
+        "location": "Haifa District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749766005",
+        "published": "2026-11-01T10:48:02.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
         "salary": null
       },
@@ -247,6 +237,16 @@
         "salary": null
       },
       {
+        "id": "4702153005",
+        "title": "Hardware Design Engineering, Senior Director - Signal Connectivity Rack-Scale Platforms",
+        "company": "Astera Labs",
+        "location": "San Jose, California, United States",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4702153005",
+        "published": "2026-06-03T23:01:53.000Z",
+        "updated": "2026-12-29T21:48:18.000Z",
+        "salary": null
+      },
+      {
         "id": "4702155005",
         "title": "Hardware Engineering Operations / Manufacturing, AVP",
         "company": "Astera Labs",
@@ -407,22 +407,22 @@
         "salary": null
       },
       {
-        "id": "4749773005",
-        "title": "Physical Design Team Lead",
-        "company": "Astera Labs",
-        "location": "Haifa District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749773005",
-        "published": "2026-11-01T10:46:17.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
-        "salary": null
-      },
-      {
         "id": "4747436005",
         "title": "Physical Design Team Lead",
         "company": "Astera Labs",
         "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4747436005",
         "published": "2026-10-25T14:31:05.000Z",
+        "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4749773005",
+        "title": "Physical Design Team Lead",
+        "company": "Astera Labs",
+        "location": "Haifa District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749773005",
+        "published": "2026-11-01T10:46:17.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
         "salary": null
       },
@@ -457,16 +457,6 @@
         "salary": null
       },
       {
-        "id": "4719589005",
-        "title": "Principal Analog Mixed-Signal Design Engineer",
-        "company": "Astera Labs",
-        "location": "San Jose, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4719589005",
-        "published": "2026-09-11T17:12:17.000Z",
-        "updated": "2026-12-21T22:43:22.000Z",
-        "salary": null
-      },
-      {
         "id": "4733703005",
         "title": "Principal Analog Mixed-Signal Design Engineer",
         "company": "Astera Labs",
@@ -474,6 +464,16 @@
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4733703005",
         "published": "2026-09-25T17:16:32.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4719589005",
+        "title": "Principal Analog Mixed-Signal Design Engineer",
+        "company": "Astera Labs",
+        "location": "San Jose, California, United States",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4719589005",
+        "published": "2026-09-11T17:12:17.000Z",
+        "updated": "2026-12-21T22:43:22.000Z",
         "salary": null
       },
       {
@@ -537,16 +537,6 @@
         "salary": null
       },
       {
-        "id": "4731807005",
-        "title": "Principal DFT Engineer",
-        "company": "Astera Labs",
-        "location": "Toronto, Ontario, Canada",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4731807005",
-        "published": "2026-09-15T17:32:48.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
-        "salary": null
-      },
-      {
         "id": "4749768005",
         "title": "Principal DFT Engineer",
         "company": "Astera Labs",
@@ -563,6 +553,16 @@
         "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4703793005",
         "published": "2026-06-08T07:07:32.000Z",
+        "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4731807005",
+        "title": "Principal DFT Engineer",
+        "company": "Astera Labs",
+        "location": "Toronto, Ontario, Canada",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4731807005",
+        "published": "2026-09-15T17:32:48.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
         "salary": null
       },
@@ -737,22 +737,22 @@
         "salary": null
       },
       {
-        "id": "4749775005",
-        "title": "Principal Physical Design CAD Engineer",
-        "company": "Astera Labs",
-        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749775005",
-        "published": "2026-11-01T10:49:32.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
-        "salary": null
-      },
-      {
         "id": "4742858005",
         "title": "Principal Physical Design CAD Engineer",
         "company": "Astera Labs",
         "location": "Haifa District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4742858005",
         "published": "2026-10-11T12:11:38.000Z",
+        "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4749775005",
+        "title": "Principal Physical Design CAD Engineer",
+        "company": "Astera Labs",
+        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749775005",
+        "published": "2026-11-01T10:49:32.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
         "salary": null
       },
@@ -917,16 +917,6 @@
         "salary": null
       },
       {
-        "id": "4738838005",
-        "title": "Principal Verification Engineer",
-        "company": "Astera Labs",
-        "location": "San Jose, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4738838005",
-        "published": "2026-09-29T13:01:30.000Z",
-        "updated": "2026-12-21T22:43:30.000Z",
-        "salary": null
-      },
-      {
         "id": "4739285005",
         "title": "Principal Verification Engineer",
         "company": "Astera Labs",
@@ -1013,7 +1003,7 @@
         "location": "Singapore, Singapore",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4738760005",
         "published": "2026-10-13T08:13:52.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
+        "updated": "2026-12-29T15:50:06.000Z",
         "salary": null
       },
       {
@@ -1047,12 +1037,12 @@
         "salary": null
       },
       {
-        "id": "4737858005",
+        "id": "4738049005",
         "title": "Senior Design Verification Engineer",
         "company": "Astera Labs",
         "location": "San Jose, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4737858005",
-        "published": "2026-10-27T12:36:43.000Z",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4738049005",
+        "published": "2026-09-28T21:15:04.000Z",
         "updated": "2026-12-21T22:43:29.000Z",
         "salary": null
       },
@@ -1064,16 +1054,6 @@
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4764331005",
         "published": "2026-12-14T18:08:13.000Z",
         "updated": "2026-12-22T17:52:02.000Z",
-        "salary": null
-      },
-      {
-        "id": "4738049005",
-        "title": "Senior Design Verification Engineer",
-        "company": "Astera Labs",
-        "location": "San Jose, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4738049005",
-        "published": "2026-09-28T21:15:04.000Z",
-        "updated": "2026-12-21T22:43:29.000Z",
         "salary": null
       },
       {
@@ -1387,22 +1367,22 @@
         "salary": null
       },
       {
-        "id": "4749771005",
-        "title": "Senior/ Staff Physical Design Engineer",
-        "company": "Astera Labs",
-        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749771005",
-        "published": "2026-11-01T10:46:49.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
-        "salary": null
-      },
-      {
         "id": "4649866005",
         "title": "Senior/ Staff Physical Design Engineer",
         "company": "Astera Labs",
         "location": "Haifa District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4649866005",
         "published": "2026-01-16T00:49:44.000Z",
+        "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4749771005",
+        "title": "Senior/ Staff Physical Design Engineer",
+        "company": "Astera Labs",
+        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749771005",
+        "published": "2026-11-01T10:46:49.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
         "salary": null
       },
@@ -1444,6 +1424,16 @@
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4735007005",
         "published": "2026-09-22T09:46:03.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4762908005",
+        "title": "Silicon Product Engineer, Tech Lead",
+        "company": "Astera Labs",
+        "location": "San Jose, California, United States",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4762908005",
+        "published": "2026-12-12T00:52:18.000Z",
+        "updated": "2026-12-29T20:41:03.000Z",
         "salary": null
       },
       {
@@ -1547,16 +1537,6 @@
         "salary": null
       },
       {
-        "id": "4715773005",
-        "title": "Staff / Principal ASIC Design Engineer",
-        "company": "Astera Labs",
-        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4715773005",
-        "published": "2026-07-16T09:38:47.000Z",
-        "updated": "2026-12-27T10:27:07.000Z",
-        "salary": null
-      },
-      {
         "id": "4749765005",
         "title": "Staff / Principal ASIC Design Engineer",
         "company": "Astera Labs",
@@ -1567,13 +1547,13 @@
         "salary": null
       },
       {
-        "id": "4674527005",
-        "title": "Staff/ Principal Chip Top Physical Design  Engineer",
+        "id": "4715773005",
+        "title": "Staff / Principal ASIC Design Engineer",
         "company": "Astera Labs",
         "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4674527005",
-        "published": "2026-03-18T16:56:17.000Z",
-        "updated": "2026-12-28T14:50:02.000Z",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4715773005",
+        "published": "2026-07-16T09:38:47.000Z",
+        "updated": "2026-12-27T10:27:07.000Z",
         "salary": null
       },
       {
@@ -1583,6 +1563,16 @@
         "location": "Haifa District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749772005",
         "published": "2026-11-01T10:45:44.000Z",
+        "updated": "2026-12-28T14:50:02.000Z",
+        "salary": null
+      },
+      {
+        "id": "4674527005",
+        "title": "Staff/ Principal Chip Top Physical Design  Engineer",
+        "company": "Astera Labs",
+        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4674527005",
+        "published": "2026-03-18T16:56:17.000Z",
         "updated": "2026-12-28T14:50:02.000Z",
         "salary": null
       },
@@ -1607,22 +1597,22 @@
         "salary": null
       },
       {
-        "id": "4674520005",
-        "title": "Staff/ Principal Physical Design STA Engineer",
-        "company": "Astera Labs",
-        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4674520005",
-        "published": "2026-03-18T16:58:06.000Z",
-        "updated": "2026-12-08T03:08:50.000Z",
-        "salary": null
-      },
-      {
         "id": "4749774005",
         "title": "Staff/ Principal Physical Design STA Engineer",
         "company": "Astera Labs",
         "location": "Haifa District, Israel",
         "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4749774005",
         "published": "2026-11-01T10:48:57.000Z",
+        "updated": "2026-12-08T03:08:50.000Z",
+        "salary": null
+      },
+      {
+        "id": "4674520005",
+        "title": "Staff/ Principal Physical Design STA Engineer",
+        "company": "Astera Labs",
+        "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4674520005",
+        "published": "2026-03-18T16:58:06.000Z",
         "updated": "2026-12-08T03:08:50.000Z",
         "salary": null
       },
@@ -1717,16 +1707,6 @@
         "salary": null
       },
       {
-        "id": "4757759005",
-        "title": "Tech Lead Photonics Layout Engineer",
-        "company": "Astera Labs",
-        "location": "Irvine, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4757759005",
-        "published": "2026-11-24T17:40:09.000Z",
-        "updated": "2026-12-21T22:43:33.000Z",
-        "salary": null
-      },
-      {
         "id": "4765493005",
         "title": "Tech Lead Photonics Layout Engineer",
         "company": "Astera Labs",
@@ -1737,13 +1717,13 @@
         "salary": null
       },
       {
-        "id": "4762908005",
-        "title": "Tech Lead, Product Engineer",
+        "id": "4757759005",
+        "title": "Tech Lead Photonics Layout Engineer",
         "company": "Astera Labs",
-        "location": "San Jose, California, United States",
-        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4762908005",
-        "published": "2026-12-12T00:52:18.000Z",
-        "updated": "2026-12-28T22:12:37.000Z",
+        "location": "Irvine, California, United States",
+        "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4757759005",
+        "published": "2026-11-24T17:40:09.000Z",
+        "updated": "2026-12-21T22:43:33.000Z",
         "salary": null
       },
       {
@@ -1776,14 +1756,27 @@
         "updated": "2026-12-21T22:43:32.000Z",
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [
+        "4702153005"
+      ],
+      "changed": [
+        "4762908005"
+      ],
+      "missing": [
+        "4728001005",
+        "4738838005",
+        "4737858005"
+      ]
+    }
   },
   {
     "provider": "Greenhouse",
     "slug": "tenstorrent",
     "url": "https://job-boards.greenhouse.io/tenstorrent",
     "company": "Tenstorrent",
-    "checked": "2026-12-29T14:21:31.936Z",
+    "checked": "2026-12-30T00:53:27.244Z",
     "jobs": [
       {
         "id": "5198712007",
@@ -2096,16 +2089,6 @@
         "salary": null
       },
       {
-        "id": "5240247007",
-        "title": "Field Application Engineer - AI Software & Hardware",
-        "company": "Tenstorrent",
-        "location": "Belgrade, Serbia",
-        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5240247007",
-        "published": "2026-09-21T15:35:56.000Z",
-        "updated": "2026-12-29T08:52:08.000Z",
-        "salary": null
-      },
-      {
         "id": "5240240007",
         "title": "Field Application Engineer - AI Software & Hardware",
         "company": "Tenstorrent",
@@ -2113,6 +2096,16 @@
         "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5240240007",
         "published": "2026-09-16T19:54:40.000Z",
         "updated": "2026-12-17T17:31:43.000Z",
+        "salary": null
+      },
+      {
+        "id": "5240247007",
+        "title": "Field Application Engineer - AI Software & Hardware",
+        "company": "Tenstorrent",
+        "location": "Belgrade, Serbia",
+        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5240247007",
+        "published": "2026-09-21T15:35:56.000Z",
+        "updated": "2026-12-29T08:52:08.000Z",
         "salary": null
       },
       {
@@ -2616,6 +2609,16 @@
         "salary": null
       },
       {
+        "id": "5339016007",
+        "title": "Senior Platform Engineer, RISC-V",
+        "company": "Tenstorrent",
+        "location": "Austin, Texas, United States; Boston, Massachusetts, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5339016007",
+        "published": "2026-12-29T17:21:02.000Z",
+        "updated": "2026-12-29T17:30:00.000Z",
+        "salary": null
+      },
+      {
         "id": "5327994007",
         "title": "Senior Recruiter, Early Talent",
         "company": "Tenstorrent",
@@ -2633,6 +2636,16 @@
         "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5320842007",
         "published": "2026-12-08T21:30:54.000Z",
         "updated": "2026-12-08T21:30:54.000Z",
+        "salary": null
+      },
+      {
+        "id": "5334180007",
+        "title": "Senior Trade Compliance Specialist",
+        "company": "Tenstorrent",
+        "location": "Toronto, Ontario, Canada",
+        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5334180007",
+        "published": "2026-12-28T22:49:16.000Z",
+        "updated": "2026-12-29T18:10:32.000Z",
         "salary": null
       },
       {
@@ -2706,16 +2719,6 @@
         "salary": null
       },
       {
-        "id": "5246797007",
-        "title": "Sr. Engineer, Mechanical (Tooling Manager)",
-        "company": "Tenstorrent",
-        "location": "新北市, New Taipei City, Taiwan",
-        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5246797007",
-        "published": "2026-09-23T16:03:16.000Z",
-        "updated": "2026-12-04T19:19:24.000Z",
-        "salary": null
-      },
-      {
         "id": "5298792007",
         "title": "Sr. Engineer, Memory Enablement",
         "company": "Tenstorrent",
@@ -2766,22 +2769,22 @@
         "salary": null
       },
       {
-        "id": "5255522007",
-        "title": "Sr. In-House Counsel",
-        "company": "Tenstorrent",
-        "location": "Boston, Massachusetts, United States",
-        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5255522007",
-        "published": "2026-10-02T15:44:07.000Z",
-        "updated": "2026-12-04T19:19:24.000Z",
-        "salary": null
-      },
-      {
         "id": "5227784007",
         "title": "Sr. In-House Counsel",
         "company": "Tenstorrent",
         "location": "Austin, Texas, United States; Boston, Massachusetts, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
         "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5227784007",
         "published": "2026-09-28T21:14:00.000Z",
+        "updated": "2026-12-04T19:19:24.000Z",
+        "salary": null
+      },
+      {
+        "id": "5255522007",
+        "title": "Sr. In-House Counsel",
+        "company": "Tenstorrent",
+        "location": "Boston, Massachusetts, United States",
+        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5255522007",
+        "published": "2026-10-02T15:44:07.000Z",
         "updated": "2026-12-04T19:19:24.000Z",
         "salary": null
       },
@@ -2889,10 +2892,10 @@
         "id": "4118635007",
         "title": "Staff Design Verification Engineer, AI HW",
         "company": "Tenstorrent",
-        "location": "Austin, Texas, United States; Belgrade, Serbia; Toronto, Ontario, Canada; Zürich, Switzerland",
+        "location": "Austin, Texas, United States; Boston, Massachusetts, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
         "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4118635007",
         "published": "2023-10-25T19:42:24.000Z",
-        "updated": "2026-12-04T19:19:24.000Z",
+        "updated": "2026-12-29T21:41:40.000Z",
         "salary": null
       },
       {
@@ -3166,16 +3169,6 @@
         "salary": null
       },
       {
-        "id": "5334180007",
-        "title": "Trade Compliance Specialist",
-        "company": "Tenstorrent",
-        "location": "Toronto, Ontario, Canada",
-        "url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5334180007",
-        "published": "2026-12-28T22:49:16.000Z",
-        "updated": "2026-12-28T22:49:24.000Z",
-        "salary": null
-      },
-      {
         "id": "4653985007",
         "title": "Verification Engineer",
         "company": "Tenstorrent",
@@ -3185,14 +3178,26 @@
         "updated": "2026-12-04T19:19:24.000Z",
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [
+        "5339016007"
+      ],
+      "changed": [
+        "5334180007",
+        "4118635007"
+      ],
+      "missing": [
+        "5246797007"
+      ]
+    }
   },
   {
     "provider": "Greenhouse",
     "slug": "graphcore",
     "url": "https://job-boards.greenhouse.io/graphcore",
     "company": "Graphcore",
-    "checked": "2026-12-29T14:21:32.832Z",
+    "checked": "2026-12-30T00:53:27.418Z",
     "jobs": [
       {
         "id": "8949698002",
@@ -4241,7 +4246,7 @@
         "location": "Milpitas, California, United States",
         "url": "https://job-boards.greenhouse.io/graphcore/jobs/8990561002",
         "published": "2026-12-17T16:26:04.000Z",
-        "updated": "2026-12-17T18:01:59.000Z",
+        "updated": "2026-12-29T18:46:22.000Z",
         "salary": null
       },
       {
@@ -4544,14 +4549,19 @@
         "updated": "2026-12-11T09:44:12.000Z",
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [],
+      "changed": [],
+      "missing": []
+    }
   },
   {
     "provider": "Greenhouse",
     "slug": "ambiqmicroinc",
     "url": "https://job-boards.greenhouse.io/ambiqmicroinc",
     "company": "Ambiq Micro, Inc.",
-    "checked": "2026-12-29T14:21:58.525Z",
+    "checked": "2026-12-30T00:53:27.444Z",
     "jobs": [
       {
         "id": "4469543009",
@@ -4973,14 +4983,19 @@
         "updated": "2026-11-19T16:59:28.000Z",
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [],
+      "changed": [],
+      "missing": []
+    }
   },
   {
     "provider": "Greenhouse",
     "slug": "efficientcomputer",
     "url": "https://job-boards.greenhouse.io/efficientcomputer",
     "company": "Efficient Computer",
-    "checked": "2026-12-29T14:21:57.960Z",
+    "checked": "2026-12-30T00:53:27.491Z",
     "jobs": [
       {
         "id": "4376583009",
@@ -5142,14 +5157,19 @@
         "updated": "2026-12-03T20:38:18.000Z",
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [],
+      "changed": [],
+      "missing": []
+    }
   },
   {
     "provider": "Greenhouse",
     "slug": "sesai",
     "url": "https://job-boards.greenhouse.io/sesai",
     "company": "SES",
-    "checked": "2026-12-29T14:21:58.069Z",
+    "checked": "2026-12-30T00:53:27.613Z",
     "jobs": [
       {
         "id": "4495364005",
@@ -5591,25 +5611,20 @@
         "updated": "2026-06-22T17:14:30.000Z",
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [],
+      "changed": [],
+      "missing": []
+    }
   },
   {
     "provider": "Lever",
     "slug": "mythic-ai.com",
     "url": "https://jobs.lever.co/mythic-ai.com",
     "company": "Mythic",
-    "checked": "2026-12-29T14:22:47.188Z",
+    "checked": "2026-12-30T00:53:29.451Z",
     "jobs": [
-      {
-        "id": "b04a2bff-a3e5-46e5-abe8-81dcfb9612e1",
-        "title": "AI Algorithms/Software Engineer",
-        "company": "Mythic",
-        "location": "Palo Alto, CA",
-        "url": "https://jobs.lever.co/mythic-ai.com/b04a2bff-a3e5-46e5-abe8-81dcfb9612e1",
-        "published": null,
-        "updated": null,
-        "salary": null
-      },
       {
         "id": "0550635e-d87b-4e0c-b524-f3b809d6e059",
         "title": "Application Engineer, Sensors",
@@ -5686,6 +5701,16 @@
         "company": "Mythic",
         "location": "Austin, TX; Palo Alto, CA",
         "url": "https://jobs.lever.co/mythic-ai.com/f212c853-e660-4bc0-bd3c-1c1f2f289920",
+        "published": null,
+        "updated": null,
+        "salary": null
+      },
+      {
+        "id": "b04a2bff-a3e5-46e5-abe8-81dcfb9612e1",
+        "title": "Senior AI Algorithms/Software Engineer",
+        "company": "Mythic",
+        "location": "Palo Alto, CA; Austin, TX",
+        "url": "https://jobs.lever.co/mythic-ai.com/b04a2bff-a3e5-46e5-abe8-81dcfb9612e1",
         "published": null,
         "updated": null,
         "salary": null
@@ -5880,14 +5905,21 @@
         "updated": null,
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [],
+      "changed": [
+        "b04a2bff-a3e5-46e5-abe8-81dcfb9612e1"
+      ],
+      "missing": []
+    }
   },
   {
     "provider": "Ashby",
     "slug": "lumilens",
     "url": "https://jobs.ashbyhq.com/lumilens",
     "company": "Lumilens",
-    "checked": "2026-12-29T14:22:42.875Z",
+    "checked": "2026-12-30T00:53:28.651Z",
     "jobs": [
       {
         "id": "a9f53f1e-c732-479d-a1e2-b78b16d1b324",
@@ -7449,6 +7481,11 @@
         "updated": null,
         "salary": null
       }
-    ]
+    ],
+    "changes": {
+      "added": [],
+      "changed": [],
+      "missing": []
+    }
   }
 ]
