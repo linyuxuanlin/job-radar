@@ -37,6 +37,10 @@ Configure your client to launch `node /absolute/path/job-radar/scripts/mcp.js`. 
 
 The direct command keeps stdout reserved for newline-delimited JSON-RPC. The site provides static metadata, with no remote MCP server or hosted search API.
 
+Send one UTF-8 JSON object per line, terminated by LF or CRLF. The server buffers at most 16 KiB (16,384 bytes) before LF, counting whitespace, JSON escapes as written and the CR in CRLF. It discards oversized input through the next LF. A bare CR cannot end a request. An unterminated final line is ignored.
+
+Use unique keys at every level, including after JSON escape decoding, and at most 128 levels of objects and arrays. Request IDs must be strings or safe integers written in decimal without a fraction, exponent or negative zero. Notifications omit the ID and never run tools. Supply objects for `params` and `arguments` when present.
+
 1. Expect `initialize` to return `serverInfo` with name `job-radar` and version `1.0.0`. `tools/list` offers `boards`, `search`, `brief` and `refresh`.
 2. Call `search` with `{"q":"ATE","limit":10}`. Parse the JSON in `content[0].text`. If empty, search with `{}`.
 3. Call `brief` with `{"slug":"SLUG","id":"ID"}` using both values from the same result. Leave `live` unset for the read-only offline brief.
