@@ -31,8 +31,40 @@ for(const zh of [false,true]){
 }
 out('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>')
 out('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml\n')
-out('llms.txt','# Job Radar\n\n> Local job research for applicants. Employer-board snapshots are limited in scope and may age. Verify each listing at its source. No applications or applicant assessment. Snapshot metadata only, no applicant profiles or descriptions.\n\n## Use\n- [Public metadata JSON]('+host+'/public-jobs.json): grouped official employer boards, source times, posting IDs, titles, locations, published/updated dates, salary when explicitly structured, and source URLs. Stale/unknown is not closed.\n- [Machine tool description]('+host+'/ai-tool.json): local browser, CLI and MCP stdio.\n- Local CLI: npm run radar -- search --q ATE --limit 10; npm run radar -- brief --slug asteralabs --id 4728526005. Set --live only when explicitly requested.\n\n## Documentation\n'+urls.map(url=>'- ['+url.slice(host.length)+']('+url+')').join('\n')+'\n')
-out('ai-tool.json',JSON.stringify({name:'Job Radar',url:host,repository:repo,license:'MIT',languages:['en','zh-CN'],description:'Local public job metadata search and evidence review for applicants',documentation:host+'/guide/',privacy:host+'/privacy/',interfaces:['browser','local CLI','local MCP stdio'],tools:['search','boards','brief','refresh'],publicSnapshot:host+'/public-jobs.json',snapshotScope:'Eight selected public employer boards, facts only. Availability is not guaranteed.',hostedAPI:false,autoApply:false},null,2))
+const cli={search:'node scripts/cli.js search --q ATE --limit 10',brief:'node scripts/cli.js brief --slug "SLUG" --id "ID"'}
+const mcp={
+  transport:'stdio',command:'node',args:['/absolute/path/job-radar/scripts/mcp.js'],
+  serverInfo:{name:'job-radar',version:'1.0.0'},
+  firstCall:{name:'search',arguments:{q:'ATE',limit:10}},
+  nextCall:{name:'brief',arguments:{slug:'SLUG',id:'ID'}}
+}
+const setup='Use a local source checkout with Node.js 22+. Offline queries read data/boards.json without npm ci or a build. Run CLI commands from the checkout root. Replace the MCP script path with its absolute path in that checkout.'
+const workflow='For MCP, parse content[0].text as JSON. If the results array is empty, search without a query. Replace SLUG and ID with the exact slug and id strings from one result. Check that id, board and url match in the brief.'
+const network='No remote MCP server or hosted search API. Search and default brief are offline and read-only. Contact public ATS sources only on explicit user request. Use --live (MCP live: true) for one posting. MCP refresh requires confirm: true and updates session memory only. CLI refresh writes data/boards.json.'
+out('llms.txt',`# Job Radar
+
+> Local job research for applicants. Employer-board snapshots are limited in scope and may age. Verify each listing at its source. No applications or applicant assessment. Snapshot metadata only, no applicant profiles or descriptions.
+
+## Use
+- [Public metadata JSON](${host}/public-jobs.json) groups official employer boards, source times, posting IDs, titles, locations, published/updated dates, structured salary when supplied and source URLs. Stale or unknown does not mean closed.
+- [Machine tool description](${host}/ai-tool.json) covers the browser, local CLI and MCP stdio.
+- [Source repository](${repo}). ${setup}
+- For the CLI, run ${cli.search} then ${cli.brief}.
+- For local MCP stdio, launch ${mcp.command} ${mcp.args[0]}. Expect initialize to return serverInfo name ${mcp.serverInfo.name}, version ${mcp.serverInfo.version}. tools/list offers boards, search, brief and refresh.
+- For the first two offline tools/call requests, use params ${JSON.stringify(mcp.firstCall)} then ${JSON.stringify(mcp.nextCall)}.
+- ${workflow}
+- ${network}
+
+## Documentation
+${urls.map(url=>'- ['+url.slice(host.length)+']('+url+')').join('\n')}
+`)
+out('ai-tool.json',JSON.stringify({
+  name:'Job Radar',url:host,repository:repo,license:'MIT',languages:['en','zh-CN'],
+  description:'Local public job metadata search and evidence review for applicants',documentation:host+'/guide/',privacy:host+'/privacy/',
+  interfaces:['browser','local CLI','local MCP stdio'],tools:['search','boards','brief','refresh'],
+  publicSnapshot:host+'/public-jobs.json',snapshotScope:'Eight selected public employer boards, facts only. Availability is not guaranteed.',
+  hostedAPI:false,autoApply:false,setup,cli,mcp,workflow,network
+},null,2))
 out('_headers',`/*
   Content-Security-Policy: default-src 'self'; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.eu.lever.co https://api.ashbyhq.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Referrer-Policy: no-referrer

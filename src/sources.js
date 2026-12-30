@@ -27,7 +27,7 @@ export function endpoint(board,id) {
   if(provider==='Ashby')return 'https://api.ashbyhq.com/posting-api/job-board/'+slug+'?includeCompensation=true'
   return 'https://api.'+(provider==='Lever EU'?'eu.':'')+'lever.co/v0/postings/'+slug+'?mode=json'
 }
-function postingURL(board,id,raw) {
+export function postingURL(board,id,raw) {
   validID(board.provider,id)
   const gh=board.provider==='Greenhouse'
   const expected=board.url+(gh?'/jobs/':'/')+id

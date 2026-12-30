@@ -3,4 +3,9 @@
 <h2>2. 核对来源证据</h2><p>点击岗位查看原始链接、职位地点、发布/更新日期（如源提供）及招聘板核验时间。点击“核对原始来源”会访问该 ATS 的公开接口。未知信息不会猜测。成功完整重查未发现才显示“本次未找到”，不等于企业确认关闭；刷新失败保留旧记录并标注。投递前请在官网确认。</p>
 <h2>3. 管理私人收藏</h2><p>收藏岗位、勾选已复核字段，手动记录收藏、已复核、已申请、面试、归档。岗位或来源状态变更时会清除相关勾选，保留本地阶段和历史。更改状态不会提交申请。其他招聘系统可手动填写官网岗位链接和资料，不会访问任意网址。导出 JSON 或 Markdown 供自主复核。</p>
 <h2>4. 添加雇主源</h2><p>输入 Greenhouse、Lever 或 Ashby 的公开招聘板地址，自主刷新。只访问对应的官方公开 API，不提交私人条件和收藏。接口不可用、限流或网络失败时保留旧数据，可用官网、手动录入替代。</p>
-<h2>命令行和本地 MCP</h2><p>克隆公开源码，在 Node 22+ 环境运行 <code>npm ci</code>。执行 <code>npm run radar -- boards</code>、<code>npm run radar -- search --q ATE --limit 10</code> 或 <code>npm run radar -- brief --slug asteralabs --id 4728526005</code>。本地 MCP 命令为 <code>node scripts/mcp.js</code>；工具 boards、search、brief、refresh 与网页规则相同，实时核验需要明确请求。使用 AI 客户端时，不要无意分享机密简历或个人资料。</p>
+<h2>离线命令行和本地 MCP</h2>
+<p>准备一份本地<a href="https://github.com/linyuxuanlin/job-radar">项目源码</a>和 Node.js 22+。命令行和 MCP 直接读取 <code>data/boards.json</code>，离线查询无需运行 <code>npm ci</code> 或构建网站。本站不提供远程 MCP 服务或在线搜索 API。</p>
+<p>在项目根目录执行 <code>node scripts/cli.js search --q ATE --limit 10</code>。从 <code>results</code> 选一条记录，用该条记录的 <code>slug</code> 和 <code>id</code> 原始字符串分别替换 <code>SLUG</code> 和 <code>ID</code>，再执行 <code>node scripts/cli.js brief --slug "SLUG" --id "ID"</code>。若无结果，可去掉查询词再搜索。</p>
+<p>在 MCP 客户端选择 stdio，设置命令为 <code>node</code>，唯一参数为源码中脚本的绝对路径。启动示例为 <code>node /absolute/path/job-radar/scripts/mcp.js</code>。<code>initialize</code> 应返回服务名 <code>job-radar</code> 和版本 <code>1.0.0</code>。可用工具有 <code>boards</code>、<code>search</code>、<code>brief</code> 和 <code>refresh</code>。</p>
+<p>先用 <code>{"q":"ATE","limit":10}</code> 调用 <code>search</code>，将 <code>content[0].text</code> 解析为 JSON。取同一条结果的两个值，按 <code>{"slug":"SLUG","id":"ID"}</code> 调用 <code>brief</code>。简报默认离线生成，可核对岗位编号 <code>id</code>、招聘板地址 <code>board</code> 和岗位原始链接 <code>url</code> 是否一致。</p>
+<p>仅在用户明确要求后访问公开招聘接口。单条实时核验使用 <code>--live</code> 或 MCP 的 <code>live: true</code>。MCP 刷新需要 <code>confirm: true</code>，仅更新会话内存。命令行刷新会写入 <code>data/boards.json</code>。请勿向 AI 客户端提供求职者的机密资料。</p>

@@ -1,5 +1,5 @@
 // Newline-delimited JSON-RPC over local stdio. No filesystem or URL parameters.
-import {definitions,run} from './tools.js'
+import {definitions,run,ToolError} from './tools.js'
 const send=(id,result,error)=>process.stdout.write(JSON.stringify({jsonrpc:'2.0',id,result,error})+'\n')
 const protocols=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 async function handle(line){
@@ -15,7 +15,10 @@ async function handle(line){
   try{
     const data=await run(params.name,params.arguments)
     send(id,{content:[{type:'text',text:JSON.stringify(data)}]})
-  }catch{send(id,{isError:true,content:[{type:'text',text:'Invalid arguments, unknown listing or unavailable source.'}]})}
+  }catch(e){
+    const text=e instanceof ToolError?e.message:'Invalid arguments or source. For brief, use slug and id from the same search result.'
+    send(id,{isError:true,content:[{type:'text',text}]})
+  }
 }
 let line='',overflow=false
 process.stdin.setEncoding('utf8')
