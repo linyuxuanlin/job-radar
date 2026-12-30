@@ -1,11 +1,36 @@
 {
   "name": "job-radar-public",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
+  "description": "Search public employer board snapshots offline with a local CLI and MCP stdio server.",
+  "repository": "https://github.com/linyuxuanlin/job-radar",
+  "homepage": "https://job-radar.wiki-power.com/",
   "engines": {
     "node": ">=22"
+  },
+  "bin": {
+    "job-radar": "scripts/cli.js",
+    "job-radar-mcp": "scripts/mcp.js"
+  },
+  "files": [
+    "package.json",
+    "LICENSE",
+    "README.md",
+    "scripts/cli.js",
+    "scripts/mcp.js",
+    "scripts/strict-json.js",
+    "scripts/tools.js",
+    "src/core.js",
+    "src/sources.js",
+    "data/boards.json"
+  ],
+  "offlineSnapshot": {
+    "date": "2026-12-30",
+    "boards": 8,
+    "jobs": 736,
+    "sha256": "e201e0021fb9de4da9457c24ff10675814a4725c51e5df4db5945b0498326ad8"
   },
   "scripts": {
     "build": "node scripts/build.js",
@@ -15,7 +40,8 @@
     "browser": "npm run build && node test/browser.js",
     "radar": "node scripts/cli.js",
     "refresh": "node scripts/cli.js refresh",
-    "mcp": "node scripts/mcp.js"
+    "mcp": "node scripts/mcp.js",
+    "verify:package": "node scripts/verify-package.js"
   },
   "devDependencies": {
     "linkedom": "0.18.12",

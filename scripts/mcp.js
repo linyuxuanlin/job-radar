@@ -1,4 +1,6 @@
+#!/usr/bin/env node
 // Newline-delimited JSON-RPC over local stdio. No filesystem or URL parameters.
+import pkg from '../package.json' with {type:'json'}
 import {definitions,run,ToolError} from './tools.js'
 import {decodeRequest} from './strict-json.js'
 const send=(id,result,error)=>process.stdout.write(JSON.stringify({jsonrpc:'2.0',id,result,error})+'\n')
@@ -18,7 +20,7 @@ async function handle(frame){
   if(id===undefined)return
   const invalidParams=()=>send(id,undefined,{code:-32602,message:'Invalid params'})
   if(params!==undefined&&(!object(params)||(params._meta!==undefined&&!object(params._meta))))return invalidParams()
-  if(method==='initialize')return send(id,{protocolVersion:protocols.includes(params?.protocolVersion)?params.protocolVersion:protocols[0],capabilities:{tools:{}},serverInfo:{name:'job-radar',version:'1.0.0'}})
+  if(method==='initialize')return send(id,{protocolVersion:protocols.includes(params?.protocolVersion)?params.protocolVersion:protocols[0],capabilities:{tools:{}},serverInfo:{name:'job-radar',version:pkg.version}})
   if(method==='ping')return send(id,{})
   if(method==='tools/list')return send(id,{tools:definitions})
   if(method!=='tools/call')return send(id,undefined,{code:-32601,message:'Method not found'})

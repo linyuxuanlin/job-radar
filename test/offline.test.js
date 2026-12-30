@@ -152,11 +152,23 @@ test('source-only checkout keeps same-name, same-ID boards distinct and rejects 
 })
 
 test('README, generated discovery and both guides agree on the offline contract',()=>{
+  const pkg=JSON.parse(read('package.json'))
+  const {offlinePackage}=manifest
+  assert.equal(manifest.version,pkg.version)
+  const version=cli(root,'--version')
+  assert.equal(version.status,0,version.stderr)
+  assert.equal(version.stdout.trim(),pkg.version)
+  assert.equal(offlinePackage.archive,pkg.name+'-'+pkg.version+'.tgz')
+  assert.equal(offlinePackage.checksum,offlinePackage.archive+'.sha256')
+  assert.equal(offlinePackage.registry,false)
+  assert.deepEqual(offlinePackage.snapshot,pkg.offlineSnapshot)
+  assert.deepEqual(offlinePackage.mcp.args,[])
+  assert.match(offlinePackage.install,/^npm install --offline .*--ignore-scripts/)
   assert.equal(manifest.hostedAPI,false)
   assert.equal(mcp.transport,'stdio')
   assert.equal(mcp.command,'node')
   assert.deepEqual(mcp.args,['/absolute/path/job-radar/scripts/mcp.js'])
-  assert.deepEqual(mcp.serverInfo,{name:'job-radar',version:JSON.parse(read('package.json')).version})
+  assert.deepEqual(mcp.serverInfo,{name:'job-radar',version:pkg.version})
   assert.deepEqual(mcp.firstCall,{name:'search',arguments:{q:'ATE',limit:10}})
   assert.deepEqual(mcp.nextCall,{name:'brief',arguments:{slug:'SLUG',id:'ID'}})
   assert.match(manifest.setup,/source checkout.*Node.js 22\+.*without npm ci/)
@@ -166,7 +178,9 @@ test('README, generated discovery and both guides agree on the offline contract'
   assert.deepEqual(JSON.parse(read('dist/public-jobs.json')).boards,boards)
   for(const file of ['README.md','dist/llms.txt','dist/guide/index.html','dist/zh/guide/index.html']){
     const doc=read(file)
-    for(const phrase of [manifest.repository,'Node.js 22+',manifest.cli.search,manifest.cli.brief,
+    for(const phrase of [offlinePackage.install,offlinePackage.checksum,offlinePackage.mcp.command,
+      pkg.offlineSnapshot.date,String(pkg.offlineSnapshot.jobs),'job-radar','job-radar-mcp',
+      manifest.repository,'Node.js 22+',manifest.cli.search,manifest.cli.brief,
       'node '+mcp.args[0],mcp.serverInfo.name,mcp.serverInfo.version,JSON.stringify(mcp.firstCall.arguments),
       JSON.stringify(mcp.nextCall.arguments),'live: true','confirm: true']){
       assert.ok(doc.includes(phrase),file+' missing '+phrase)
